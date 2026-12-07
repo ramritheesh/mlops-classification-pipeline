@@ -305,13 +305,13 @@ docker stop mlops-api && docker rm mlops-api
 ### Local Docker Compose
 ```bash
 # Start API with Docker Compose
-docker-compose up -d
+docker compose up -d
 
 # View logs
-docker-compose logs -f
+docker compose logs -f
 
 # Shut down service
-docker-compose down
+docker compose down
 ```
 
 ---
@@ -324,11 +324,13 @@ The workflow defined in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) t
 Jobs:
   1. lint-and-test:
      - Sets up Python 3.11 with pip caching.
-     - Installs dependencies from requirements.txt.
+     - Installs dependencies from requirements.txt and runs 'pip check'.
      - Runs 'ruff check .' and 'ruff format --check .'.
      - Executes full 38-test suite via 'pytest -v'.
+     - Runs 'python scripts/verify_model.py' artifact smoke check.
   2. docker-build:
      - Depends on lint-and-test passing.
+     - Validates 'docker compose config -q'.
      - Builds Docker image on Ubuntu runner.
      - Starts container, validates /health and /predict endpoints.
 ```
