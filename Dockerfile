@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Multi-stage production Dockerfile for Breast Cancer Classification MLOps API
 
-FROM python:3.11-slim as base
+FROM python:3.11-slim AS base
 
 # Set environment variables for Python in container
 ENV PYTHONUNBUFFERED=1 \

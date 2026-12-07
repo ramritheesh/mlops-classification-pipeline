@@ -28,6 +28,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          pip check
 
       - name: Run Ruff linter
         run: ruff check .
@@ -38,6 +39,9 @@ jobs:
       - name: Execute automated Pytest suite
         run: pytest -v
 
+      - name: Verify exported model artifact
+        run: python scripts/verify_model.py
+
   docker-build:
     name: Container Build & Health Verification
     needs: lint-and-test
@@ -45,6 +49,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Validate Docker Compose configuration
+        run: docker compose config -q
 
       - name: Build Docker image
         run: |
