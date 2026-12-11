@@ -227,4 +227,4 @@ Licensed under the [MIT License](LICENSE).
 
 **Ram Ritheesh**
 - GitHub: [github.com/ramritheesh](https://github.com/ramritheesh)
-- LinkedIn: [linkedin.com/in/k-v-ram-ritheesh-068122300](https://www.linkedin.com/in/k-v-ram-ritheesh-068122300/)
+- LinkedIn: [linkedin.com/in/k-v-ram-ritheesh](https://www.linkedin.com/in/k-v-ram-ritheesh/)
